@@ -12,7 +12,7 @@ st.write(
     "Also shows **Current Price vs VWAP** and **Current ATR (14)**."
 )
 
-# Stock Universes extracted directly from NSE (2).xlsx
+# Stock Universes (NSE sheets + All F&O)
 UNIVERSES = {
     "Nifty 50": [
         "ADANIENT", "ADANIPORTS", "APOLLOHOSP", "ASIANPAINT", "AXISBANK",
@@ -24,7 +24,7 @@ UNIVERSES = {
         "M&M", "MARUTI", "NESTLEIND", "NTPC", "ONGC",
         "POWERGRID", "RELIANCE", "SBILIFE", "SBIN", "SHRIRAMFIN",
         "SUNPHARMA", "TATACONSUM", "TATASTEEL", "TCS", "TECHM",
-        "TITAN", "TMPV", "TRENT", "ULTRACEMCO", "WIPRO"
+        "TITAN", "TMPV", "TRENT", "ULTRACEMCO", "WIPRO",
     ],
     "Nifty Next 50": [
         "ABB", "ADANIENSOL", "ADANIGREEN", "ADANIPOWER", "AMBUJACEM",
@@ -36,7 +36,7 @@ UNIVERSES = {
         "LODHA", "LTIM", "MOTHERSON", "NAUKRI", "PFC",
         "PIDILITIND", "PNB", "RECLTD", "SHREECEM", "SIEMENS",
         "SWIGGY", "TATAPOWER", "TORNTPHARM", "TVSMOTOR", "UNITDSPR",
-        "VBL", "VEDL", "ZYDUSLIFE"
+        "VBL", "VEDL", "ZYDUSLIFE",
     ],
     "Nifty 100 (50 + Next 50)": [
         "ABB", "ADANIENSOL", "ADANIENT", "ADANIGREEN", "ADANIPORTS",
@@ -58,66 +58,113 @@ UNIVERSES = {
         "SUNPHARMA", "SWIGGY", "TATACONSUM", "TATAPOWER", "TATASTEEL",
         "TCS", "TECHM", "TITAN", "TMPV", "TORNTPHARM",
         "TRENT", "TVSMOTOR", "ULTRACEMCO", "UNITDSPR", "VBL",
-        "VEDL", "WIPRO", "ZYDUSLIFE"
+        "VEDL", "WIPRO", "ZYDUSLIFE",
     ],
     "Nifty bank": [
         "AUBANK", "AXISBANK", "BANKBARODA", "CANBK", "FEDERALBNK",
         "HDFCBANK", "ICICIBANK", "IDFCFIRSTB", "INDUSINDBK", "KOTAKBANK",
-        "PNB", "SBIN"
+        "PNB", "SBIN",
     ],
     "Nifty Fin serve": [
         "AXISBANK", "BAJAJFINSV", "BAJFINANCE", "CHOLAFIN", "HDFCAMC",
         "HDFCBANK", "HDFCLIFE", "ICICIBANK", "ICICIGI", "ICICIPRULI",
         "JIOFIN", "KOTAKBANK", "LICHSGFIN", "MUTHOOTFIN", "PFC",
-        "RECLTD", "SBICARD", "SBILIFE", "SBIN", "SHRIRAMFIN"
+        "RECLTD", "SBICARD", "SBILIFE", "SBIN", "SHRIRAMFIN",
     ],
     "Nifty IT": [
         "COFORGE", "HCLTECH", "INFY", "LTIM", "MPHASIS",
-        "OFSS", "PERSISTENT", "TCS", "TECHM", "WIPRO"
+        "OFSS", "PERSISTENT", "TCS", "TECHM", "WIPRO",
     ],
     "Nifty Auto": [
         "ASHOKLEY", "BAJAJ-AUTO", "BALKRISIND", "BHARATFORG", "BOSCHLTD",
         "EICHERMOT", "EXIDEIND", "HEROMOTOCO", "M&M", "MARUTI",
-        "MOTHERSON", "MRF", "TIINDIA", "TMPV", "TVSMOTOR"
+        "MOTHERSON", "MRF", "TIINDIA", "TMPV", "TVSMOTOR",
     ],
     "Nifty FMCG": [
         "BRITANNIA", "COLPAL", "DABUR", "EMAMILTD", "GODREJCP",
         "HINDUNILVR", "ITC", "MARICO", "NESTLEIND", "PATANJALI",
-        "RADICO", "TATACONSUM", "UBL", "UNITDSPR", "VBL"
+        "RADICO", "TATACONSUM", "UBL", "UNITDSPR", "VBL",
     ],
     "NIFTY Metal": [
         "ADANIENT", "APLAPOLLO", "HINDALCO", "HINDCOPPER", "HINDZINC",
         "JINDALSTEL", "JSL", "JSWSTEEL", "LLOYDSME", "NATIONALUM",
-        "NMDC", "SAIL", "TATASTEEL", "VEDL", "WELCORP"
+        "NMDC", "SAIL", "TATASTEEL", "VEDL", "WELCORP",
     ],
     "NIFTY PHARMA": [
         "ABBOTINDIA", "AJANTPHARM", "ALKEM", "AUROPHARMA", "BIOCON",
         "CIPLA", "DIVISLAB", "DRREDDY", "GLAND", "GLENMARK",
         "GRANULES", "IPCALAB", "JBCHEPHARM", "LAURUSLABS", "LUPIN",
-        "MANKIND", "NATCOPHARM", "SUNPHARMA", "TORNTPHARM", "ZYDUSLIFE"
+        "MANKIND", "NATCOPHARM", "SUNPHARMA", "TORNTPHARM", "ZYDUSLIFE",
     ],
     "NIFTY Reality": [
         "ANANTRAJ", "BRIGADE", "DLF", "GODREJPROP", "LODHA",
-        "OBEROIRLTY", "PHOENIXLTD", "PRESTIGE", "RAYMOND", "SOBHA"
-    ]
+        "OBEROIRLTY", "PHOENIXLTD", "PRESTIGE", "RAYMOND", "SOBHA",
+    ],
+    "All F&O": [
+        "360ONE", "ABB", "APLAPOLLO", "AUBANK", "ACUTAAS",
+        "ADANIENSOL", "ADANIENT", "ADANIGREEN", "ADANIPORTS", "ADANIPOWER",
+        "ALKEM", "AMBER", "AMBUJACEM", "ANGELONE", "APL",
+        "APOLLOHOSP", "ASHOKLEY", "ASIANPAINT", "ASTRAL", "Aurobindo",
+        "AXISBANK", "BAJAJ-AUTO", "BAJAJFINSV", "BAJAJHLDNG", "BAJFINANCE",
+        "BANDHANBNK", "BANKBARODA", "BANKINDIA", "BDL", "BEL",
+        "BHARATFORG", "BHARTIARTL", "BHEL", "BIOCON", "BLUESTARCO",
+        "BOSCHLTD", "BPCL", "BRITANNIA", "BSE", "CAMS",
+        "CANBK", "CDSL", "CGPOWER", "CHOLAFIN", "CIPLA",
+        "COALINDIA", "COFORGE", "COLPAL", "CONCOR", "CROMPTON",
+        "CUMMINSIND", "CYIENT", "DABUR", "DALBHARAT", "DELHIVERY",
+        "DIVISLAB", "DIXON", "DLF", "DMART", "DRREDDY",
+        "EICHERMOT", "ETERNAL", "EXIDEIND", "FEDERALBNK", "FORTIS",
+        "GAIL", "GLENMARK", "GMRAIRPORT", "GODREJCP", "GODREJPROP",
+        "GRASIM", "HAL", "HAVELLS", "HCLTECH", "HDFCAMC",
+        "HDFCBANK", "HDFCLIFE", "HEROMOTOCO", "HFCL", "HINDALCO",
+        "HINDPETRO", "HINDUNILVR", "HINDZINC", "HUDCO", "ICICIBANK",
+        "ICICIGI", "ICICIPRULI", "IDEA", "IDFCFIRSTB", "IEX",
+        "IGL", "IIFL", "INDHOTEL", "INDIANB", "INDIGO",
+        "INDUSINDBK", "INDUSTOWER", "INFY", "INOXWIND", "IOC",
+        "IRCTC", "IREDA", "IRFC", "ITC", "JIOFIN",
+        "JINDALSTEL", "JSWENERGY", "JSWSTEEL", "JUBLFOOD", "KALYANKJIL",
+        "KAYNES", "KEI", "KFINTECH", "KOTAKBANK", "KPITTECH",
+        "LAURUSLABS", "LICHSGFIN", "LICI", "LODHA", "LT",
+        "LTF", "LTIM", "LUPIN", "M&M", "MANAPPURAM",
+        "MANKIND", "MARICO", "MARUTI", "MAXHEALTH", "MAZDOCK",
+        "MCX", "MFSL", "MOTHERSON", "MPHASIS", "MUTHOOTFIN",
+        "NATIONALUM", "NAUKRI", "NBCC", "NCC", "NESTLEIND",
+        "NHPC", "NMDC", "NTPC", "NUVAMA", "NYKAA",
+        "OBEROIRLTY", "OFSS", "OIL", "ONGC", "PAGEIND",
+        "PATANJALI", "PAYTM", "PCBL", "PERSISTENT", "PETRONET",
+        "PFC", "PGEL", "PHOENIXLTD", "PIDILITIND", "PIIND",
+        "PNB", "PNBHOUSING", "POLICYBZR", "POLYCAB", "POWERGRID",
+        "PRESTIGE", "RBLBANK", "RECLTD", "RELIANCE", "RVNL",
+        "SAIL", "SAMMAANCAP", "SBICARD", "SBILIFE", "SBIN",
+        "SHREECEM", "SHRIRAMFIN", "SIEMENS", "SOLARINDS", "SONACOMS",
+        "SRF", "SUNPHARMA", "SUPREMEIND", "SUZLON", "SWIGGY",
+        "SYNGENE", "TATACONSUM", "TATAELXSI", "TATAPOWER", "TATASTEEL",
+        "TATATECH", "TCS", "TECHM", "TIINDIA", "TITAN",
+        "TMPV", "TORNTPHARM", "TORNTPOWER", "TRENT", "TRIDENT",
+        "TVSMOTOR", "ULTRACEMCO", "UNIONBANK", "UNITDSPR", "UNOMINDA",
+        "UPL", "VBL", "VEDL", "VOLTAS", "WIPRO",
+        "YESBANK", "ZYDUSLIFE",
+    ],
 }
+
+# Normalize case & fix any mixed-case symbol from the Excel export
+UNIVERSES["All F&O"] = [s.upper() for s in UNIVERSES["All F&O"]]
 
 # Timeframe Mapping for Upstox V3 API
 TIMEFRAMES = {
     "5 min": ("minutes", "5"),
     "15 min": ("minutes", "15"),
     "30 min": ("minutes", "30"),
-    "1 hour": ("hours", "1")
+    "1 hour": ("hours", "1"),
 }
 
-# Automatically load & cache Upstox NSE Equity instrument keys once per day
+# Automatically load & cache Upstox NSE Equity instrument keys once per day (JSON master)
 @st.cache_data(ttl=86400)
 def load_nse_instrument_map():
-    url = "https://assets.upstox.com/market-quote/instruments/exchange/NSE.csv.gz"
-    df = pd.read_csv(url)
-    # Filter to standard NSE Equity stocks
-    eq_df = df[df["instrument_type"] == "EQ"]
-    return dict(zip(eq_df["tradingsymbol"].str.upper(), eq_df["instrument_key"]))
+    url = "https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz"
+    df = pd.read_json(url)
+    eq_df = df[(df["segment"] == "NSE_EQ") & (df["instrument_type"] == "EQ")]
+    return dict(zip(eq_df["trading_symbol"].str.upper().str.strip(), eq_df["instrument_key"]))
 
 # Sidebar Controls
 st.sidebar.header("Screener Settings")
@@ -135,7 +182,7 @@ def fetch_candles(instrument_key, unit, interval, token):
     encoded_key = instrument_key.replace("|", "%7C")
     headers = {
         "Accept": "application/json",
-        "Authorization": f"Bearer {token}"
+        "Authorization": f"Bearer {token}",
     }
 
     # 1. Today's intraday candles (Upstox V3)
@@ -173,13 +220,16 @@ def calculate_atr(all_candles, period=14):
     """Calculates Wilder's/RMA ATR from chronologically ordered candles."""
     if len(all_candles) < period + 1:
         return None
-    df = pd.DataFrame(all_candles, columns=["ts", "open", "high", "low", "close", "volume", "oi"][:len(all_candles[0])])
+    df = pd.DataFrame(
+        all_candles,
+        columns=["ts", "open", "high", "low", "close", "volume", "oi"][:len(all_candles[0])]
+    )
     prev_close = df["close"].shift(1)
     tr1 = df["high"] - df["low"]
     tr2 = (df["high"] - prev_close).abs()
     tr3 = (df["low"] - prev_close).abs()
     tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
-    atr = tr.ewm(alpha=1/period, adjust=False).mean()
+    atr = tr.ewm(alpha=1 / period, adjust=False).mean()
     return float(atr.iloc[-1])
 
 if st.button("Run Screener"):
@@ -209,13 +259,11 @@ if st.button("Run Screener"):
             intra_candles, hist_candles, daily_candles = fetch_candles(key, unit, interval, access_token)
 
             if intra_candles and daily_candles:
-                # Upstox returns newest candle first -> reverse to chronological order
                 intra_candles.reverse()
 
                 if len(intra_candles) >= 2:
                     today_str = intra_candles[0][0][:10]
 
-                    # Previous trading day's close
                     prev_close = None
                     for dc in daily_candles:
                         if dc[0][:10] < today_str:
@@ -223,7 +271,7 @@ if st.button("Run Screener"):
                             break
 
                     if prev_close:
-                        c1 = intra_candles[0]  # [ts, open, high, low, close, vol, ...]
+                        c1 = intra_candles[0]
                         c2 = intra_candles[1]
                         latest_price = intra_candles[-1][4]
 
@@ -239,7 +287,6 @@ if st.button("Run Screener"):
                             signal = "GAP DOWN (Low Not Breached)"
 
                         if signal:
-                            # Calculate VWAP using today's intraday candles
                             vwap = calculate_vwap(intra_candles)
                             if vwap is not None:
                                 vwap_status = "Above VWAP" if latest_price >= vwap else "Below VWAP"
@@ -248,7 +295,6 @@ if st.button("Run Screener"):
                                 vwap_status = "N/A"
                                 vwap_val = None
 
-                            # Merge historical intraday (strictly before today) + today's candles for ATR
                             past_only = [c for c in hist_candles if c[0][:10] < today_str]
                             past_only.reverse()
                             combined_candles = past_only + intra_candles
